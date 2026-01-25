@@ -43,7 +43,7 @@ function caesarCipher(str, key) {
     if (key < 0) {
         throw("Key must be bigger or equal to zero");
     }
-    
+
     const alphabetLower = "abcdefghijklmnopqrstuvwxyz";
     const alphabetUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     let cipherText = "";
@@ -68,9 +68,27 @@ function caesarCipher(str, key) {
     return cipherText
 } 
 
+function analyzeArray(arr) {
+    if (!Array.isArray(arr)) {
+        throw("Wrong input")
+    }
+
+    if (arr.length === 0) {
+        throw("Array cant be empty")
+    }
+
+    return {
+        average: arr.reduce((sum, curr) => curr + sum) / arr.length,
+        min: Math.min(...arr),
+        max: Math.max(...arr),
+        length: arr.length
+    }
+}
+
 module.exports = {
     capitalize,
     reverseString,
     calculator,
     caesarCipher,
+    analyzeArray,
 };

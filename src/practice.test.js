@@ -3,6 +3,7 @@ const capitalize = practice.capitalize;
 const reverseString = practice.reverseString;
 const calculator = practice.calculator;
 const caesarCipher = practice.caesarCipher;
+const analyzeArray = practice.analyzeArray;
 
 
 describe("test capitalize function",() => {
@@ -127,8 +128,24 @@ describe("test caesarCipher function", () => {
     expect(caesarCipher("DSADAS!!!4444FFDSGSDD", 30)).toBe("HWEHEW!!!4444JJHWKWHH");
   });
 
-  test("Error tests", () => {
+  test("error tests", () => {
     expect(() => caesarCipher("abc", -1)).toThrow("Key must be bigger or equal to zero");
     expect(() => caesarCipher(" ")).toThrow("Missing input");
+  });
+});
+
+describe("test analyzeArray function", () => {
+  test("basic test", () => {
+    expect(analyzeArray([1, 2, 3])).toEqual({average: 2, min: 1, max: 3, length: 3});
+    expect(analyzeArray([1, 8, 3, 4, 2, 6])).toEqual({average: 4, min: 1, max: 8, length: 6});
+  });
+
+  test("empty array", () => {
+    expect(() => analyzeArray([])).toThrow("Array cant be empty");
+  });
+
+  test("wrong input", () => {
+    expect(() => analyzeArray()).toThrow("Wrong input");
+    expect(() => analyzeArray(2)).toThrow("Wrong input");
   });
 });
