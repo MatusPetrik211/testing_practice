@@ -1,6 +1,8 @@
 const practice = require("./practice");
 const capitalize = practice.capitalize;
 const reverseString = practice.reverseString;
+const calculator = practice.calculator;
+const caesarCipher = practice.caesarCipher;
 
 
 describe("test capitalize function",() => {
@@ -49,5 +51,84 @@ describe("test reverseString function", () => {
     expect(() => reverseString(123)).toThrow("Input must be a string");
     expect(() => reverseString(undefined)).toThrow("Input must be a string");
     expect(() => reverseString(null)).toThrow("Input must be a string");
+  });
+});
+
+describe("test calculator object", () => {
+  test("test if calc object is defined", () => {
+    expect(calculator).toBeDefined();
+  });
+
+  test("test add", () => {
+    expect(calculator.add(2, 2)).toBe(4);
+    expect(calculator.add(-2, -2)).toBe(-4);
+    expect(calculator.add(0, 2000)).toBe(2000);
+    expect(calculator.add(-41, 42)).toBe(1);
+    expect(calculator.add(16, 4)).toBe(20);
+    expect(calculator.add(-4.1, 3.1)).toBeCloseTo(-1);
+  });
+
+  test("test subtract", () => {
+    expect(calculator.subtract(2, 2)).toBe(0);
+    expect(calculator.subtract(-2, -2)).toBe(0);
+    expect(calculator.subtract(0, 2000)).toBe(-2000);
+    expect(calculator.subtract(-41, 42)).toBe(-83);
+    expect(calculator.subtract(16, 4)).toBe(12);
+    expect(calculator.subtract(-2.5, 2.5)).toBeCloseTo(-5);
+  });
+
+  test("test multiply", () => {
+    expect(calculator.multiply(2, 2)).toBe(4);
+    expect(calculator.multiply(-2, -2)).toBe(4);
+    expect(calculator.multiply(0, 2000)).toBe(0);
+    expect(calculator.multiply(-41, 42)).toBe(-1722);
+    expect(calculator.multiply(16, 4)).toBe(64);
+    expect(calculator.multiply(3.5, 2)).toBeCloseTo(7);
+  });
+
+  test("test divide", () => {
+    expect(calculator.divide(2, 2)).toBe(1);
+    expect(calculator.divide(-2, -2)).toBe(1);
+    expect(calculator.divide(0, 2000)).toBe(0);
+    expect(calculator.divide(16, 4)).toBe(4);
+    expect(calculator.divide(16, 5)).toBeCloseTo(3.2);
+
+    // check division by zero
+    expect(() => calculator.divide(13, 0)).toThrow("Divisor must not be equal to zero");
+  });
+});
+
+describe("test caesarCipher function", () => {
+  test("basic test", () => {
+    expect(caesarCipher("abcdefgh", 1)).toBe("bcdefghi");
+    expect(caesarCipher("abc", 0)).toBe("abc");
+    expect(caesarCipher("pqrpqr", 2)).toBe("rstrst");
+  });
+
+  test("wrapping alphabet test", () => {
+    expect(caesarCipher("xyz", 3)).toBe("abc");
+    expect(caesarCipher("abz", 1)).toBe("bca");
+    expect(caesarCipher("zzzz", 26)).toBe("zzzz");
+    expect(caesarCipher("zzzz", 27)).toBe("aaaa");
+    expect(caesarCipher("asfdnasfgll", 89)).toBe("ldqoyldqrww");
+  });
+
+  test("case preservation test", () => {
+    expect(caesarCipher("HeLLo", 3)).toBe("KhOOr");
+    expect(caesarCipher("XyZ", 3)).toBe("AbC");
+    expect(caesarCipher("ZZZz", 26)).toBe("ZZZz");
+    expect(caesarCipher("GJHMcv", 30)).toBe("KNLQgz");
+  });
+
+  test("punctuation test", () => {
+    expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+    expect(caesarCipher("HEllo this is test SENTENCE!!!", 30)).toBe("LIpps xlmw mw xiwx WIRXIRGI!!!");
+    expect(caesarCipher("    ", 0)).toBe("    ");
+    expect(caesarCipher("DSADAS!!!4444FFDSGSDD", 30)).toBe("HWEHEW!!!4444JJHWKWHH");
+  });
+
+  test("Error tests", () => {
+    expect(() => caesarCipher("abc", -1)).toThrow("Key must be bigger or equal to zero");
+    expect(() => caesarCipher(" ")).toThrow("Missing input");
   });
 });

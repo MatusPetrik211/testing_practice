@@ -14,7 +14,63 @@ function reverseString(str) {
     return str.split("").reverse("").join("");
 }
 
+const calculator = {
+    add: function(a, b) {
+        return a + b;
+    },
+
+    subtract: function(a, b) {
+        return a - b;
+    },
+
+    multiply: function(a, b) {
+        return a * b;
+    },
+
+    divide: function(a, b) {
+        if (b === 0) {
+            throw("Divisor must not be equal to zero");
+        }
+
+        return a / b;
+    }
+}
+
+function caesarCipher(str, key) {
+    if (typeof str === "undefined" || typeof key == "undefined") {
+        throw("Missing input");
+    }
+    if (key < 0) {
+        throw("Key must be bigger or equal to zero");
+    }
+    
+    const alphabetLower = "abcdefghijklmnopqrstuvwxyz";
+    const alphabetUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let cipherText = "";
+
+    for (let i = 0; i < str.length; i++) {
+        let char = str[i];
+
+        if (!alphabetLower.includes(char) && !alphabetUpper.includes(char)) {
+            cipherText += char
+            continue
+        }
+
+        if (char === char.toLowerCase()) {
+            let indexOfChar = alphabetLower.indexOf(char);
+            cipherText += alphabetLower[(indexOfChar + key) % 26];
+        } else {
+            let indexOfChar = alphabetUpper.indexOf(char);
+            cipherText += alphabetUpper[(indexOfChar + key) % 26];
+        }
+    }
+
+    return cipherText
+} 
+
 module.exports = {
     capitalize,
     reverseString,
+    calculator,
+    caesarCipher,
 };
